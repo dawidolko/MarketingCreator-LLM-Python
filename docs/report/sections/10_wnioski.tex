@@ -1,0 +1,28 @@
+\section{Wnioski i ograniczenia}
+
+\begin{enumerate}
+  \item Lokalny model 7B w Ollamie wystarcza do szkiców tekstów marketingowych po polsku i po angielsku: 82,5\,\%
+        z 80 tekstów katalogu przeszło wszystkie automatyczne kontrole, a średni czas to 2,9 s na tekst.
+  \item Wymuszony schemat JSON jest warunkiem automatyzacji: bez niego model odpowiadał JSON-em z własną nazwą pola
+        i żadnej z 5 odpowiedzi nie dało się odczytać; ze schematem -- wszystkie.
+  \item O różnorodności krótkich tekstów decydują \kod{top\_k} i \kod{top\_p} (przy \kod{top\_k = 1} pięć razy ten
+        sam slogan), a o powtarzalności -- ziarno, nie sama niska temperatura.
+  \item Proste kontrole wyłapują konkretne usterki (za krótki opis, brak słowa kluczowego, za dużo hashtagów), ale
+        nie oceniają jakości języka. Najczęstszy problem to teksty krótsze, niż prosi prompt.
+  \item Model wizyjny dobrze rozpoznaje produkt i kolory, ale opisuje też cechy samego rysunku i czasem dopowiada
+        szczegóły, których nie ma, a model tekstowy przenosi je do tekstu.
+\end{enumerate}
+
+Ograniczenia:
+\begin{itemize}
+  \item teksty po polsku z modelu 7B zawierają czasem błędy odmiany i nienaturalne sformułowania; większy model albo
+        polski Bielik prawdopodobnie by to poprawił,
+  \item kontrola języka i słowa kluczowego to proste reguły, a nie ocena przez człowieka; przy bardzo krótkim tekście
+        kontrola języka może się pomylić (raz na 80 tekstów),
+  \item dane i zdjęcia są wymyślone i proste; prawdziwe zdjęcia produktów byłyby trudniejsze i ciekawsze,
+  \item w Dockerze bez GPU (np. na macOS) jeden tekst trwa kilkadziesiąt sekund zamiast kilku,
+  \item projekt nie obejmuje rozmowy o plikach ani RAG (oceny 4.5 i 5.0).
+\end{itemize}
+
+Możliwe rozszerzenia: docelowa liczba słów w prompcie, ocena tekstów przez drugi model (\emph{LLM-as-judge}),
+porównanie z polskim modelem Bielik i eksport katalogu do formatu sklepu internetowego.

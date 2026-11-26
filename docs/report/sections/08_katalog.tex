@@ -1,0 +1,63 @@
+\newpage
+\section{Automatyzacja: katalog i kampania (4.0)}
+\label{sec:katalog}
+
+\subsection{Cały katalog z pliku CSV}
+
+Polecenie \kod{marketer batch} wczytuje plik CSV z produktami (wymagana jest tylko kolumna \kod{name}), pisze wybrane
+formaty dla każdego produktu w jego własnym języku i pokazuje pasek postępu. Wynik to cztery pliki: CSV z każdym
+tekstem i wynikiem kontroli, katalog w Markdown pogrupowany po produktach (gotowy do wklejenia na stronę sklepu),
+raport tekstowy z odsetkiem zaliczonych kontroli i wykres SVG.
+
+\zrzut{code_batch}{Kod: przetwarzanie katalogu (\kod{batch.py}).}
+
+\zrzut{batch_small}{Wynik: \kod{marketer batch} dla dwóch produktów i dwóch formatów (pełny przebieg poniżej).}
+
+Pełny przebieg na 20 produktach i czterech formatach (80 tekstów, styl swobodny) trwał około 4 minut, średnio 2,9 s
+na tekst. Wyniki są w \kod{examples/batch/}:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Format & Polski & Angielski & Razem \\
+\midrule
+Hasło reklamowe & 90\,\% & 80\,\% & 85\,\% \\
+Slogan & 100\,\% & 90\,\% & 95\,\% \\
+Opis produktu & 70\,\% & 70\,\% & 70\,\% \\
+Post & 70\,\% & 90\,\% & 80\,\% \\
+\midrule
+Wszystkie & 82,5\,\% & 82,5\,\% & 82,5\,\% (66 z 80) \\
+\bottomrule
+\end{tabular}
+\caption{Odsetek tekstów, które przeszły wszystkie kontrole.}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{chart.png}
+  \caption{Wykres z raportu (\kod{examples/batch/copy\_chart.svg}).}
+\end{figure}
+
+Najczęstszą przyczyną była długość (10 z 14 nieudanych tekstów). Wszystkie odrzucone opisy i posty były
+\textbf{za krótkie} (opisy 21--34 słowa przy minimum 35), a dwa angielskie hasła przekroczyły limit 70 znaków o 3
+i 5 znaków. Model pisze więc krócej, niż prosi prompt -- w przyszłości można by podać docelową liczbę słów zamiast
+przedziału. Pozostałe przyczyny: brak słowa kluczowego (3), zła liczba hashtagów (1) i jeden fałszywy alarm kontroli języka --
+krótki angielski slogan ,,City backpack Rover 22 l - stay organized, look chic'' nie zawiera żadnego z typowych
+angielskich słów, z których korzysta prosta reguła, więc remis rozstrzygnęła na korzyść polskiego. Zakazane zwroty nie pojawiły się ani razu.
+
+W czasie prac znalazłem i poprawiłem dwa błędy dzięki temu katalogowi. Model czasem wklejał hashtagi na koniec treści
+posta, więc kod przenosi teraz końcową serię hashtagów do osobnego pola. Raz model zapętlił się w hashtagach i urwał
+JSON na limicie \kod{num\_predict}; ponowienie z tym samym ziarnem dawało dokładnie tę samą błędną odpowiedź, więc
+druga próba używa teraz kolejnego ziarna. Po tej zmianie żaden z 80 tekstów nie skończył się błędem odpowiedzi.
+
+\subsection{Warianty kampanii}
+
+Polecenie \kod{marketer campaign} pisze sześć wariantów jednego formatu dla jednego produktu: trzy style marki przy
+dwóch temperaturach (0,4 i 1,0). Warianty, które przeszły wszystkie kontrole, są na górze, a w ich obrębie te
+o największej różnorodności słów. Wybór tekstu zostaje dla człowieka.
+
+\zrzut{code_campaign}{Kod: warianty kampanii (\kod{campaign.py}).}
+
+\zrzut{campaign}{Wynik: \kod{marketer campaign --id 6 --format slogan}.}

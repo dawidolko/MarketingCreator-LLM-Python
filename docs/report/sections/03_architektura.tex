@@ -1,0 +1,33 @@
+\section{Architektura}
+\label{sec:architektura}
+
+Kod jest pakietem Pythona \kod{marketer} w katalogu \kod{src/}. Każdy plik robi jedną rzecz, a terminal i aplikacja
+webowa korzystają z jednej klasy \kod{Creator} (plik \kod{service.py}).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Plik & Zadanie \\
+\midrule
+\kod{config.py} & wczytanie \kod{config.yaml} (parametry, limity długości, zakazane zwroty) i \kod{.env} \\
+\kod{llm.py} & klient Ollamy: czat ze schematem JSON i zapytanie z obrazem \\
+\kod{schema.py} & produkt, szkic tekstu (\kod{Draft}, wysyłany też jako \kod{format}), wynik z kontrolami \\
+\kod{prompts.py} & prompt systemowy, reguły formatów, style marki, prompt opisu zdjęcia \\
+\kod{generate.py} & jeden tekst dla jednego produktu z jedną ponowną próbą \\
+\kod{quality.py} & kontrole: długość, słowo kluczowe, zakazane zwroty, język, hashtagi \\
+\kod{metrics.py} & miary stylu: TTR, distinct-2, wykrzykniki, powtórzenia \\
+\kod{vision.py} & zdjęcie $\rightarrow$ opis $\rightarrow$ produkt $\rightarrow$ tekst \\
+\kod{batch.py}, \kod{campaign.py}, \kod{report.py} & katalog, warianty kampanii, pliki wynikowe i wykres \\
+\kod{cli/} & polecenia terminala (Typer + Rich) w plikach \kod{single}, \kod{files}, \kod{tools}, \kod{views} \\
+\kod{web/} & aplikacja Gradio; każda zakładka w osobnym pliku w \kod{web/tabs/} \\
+\bottomrule
+\end{tabularx}
+\caption{Moduły pakietu \kod{marketer}.}
+\end{table}
+
+Dane są w całości wymyślone: 20 produktów w \kod{data/products.csv} (10 po polsku, 10 po angielsku -- te same rodzaje
+produktów, żeby dało się porównać języki) z cechami, grupą docelową i słowem kluczowym, oraz 6 zdjęć produktów
+narysowanych skryptem \kod{scripts/make\_product\_images.py} (kubek, but, słuchawki, plecak, lampka, butelka), żeby nie
+używać cudzych zdjęć.

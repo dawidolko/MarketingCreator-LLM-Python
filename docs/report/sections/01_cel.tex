@@ -1,0 +1,36 @@
+\section{Cel projektu}
+
+Celem projektu była aplikacja w Pythonie, która pomaga małemu sklepowi internetowemu w pisaniu tekstów
+marketingowych. Na podstawie cech produktu albo jego zdjęcia lokalny model językowy pisze cztery rodzaje tekstów:
+hasło reklamowe, slogan, krótki opis produktu na stronę sklepu i post do mediów społecznościowych. Użytkownik wybiera
+styl marki (oficjalny, swobodny albo zabawny) i język (polski albo angielski). Każdy tekst jest automatycznie
+sprawdzany, a cały katalog produktów można przetworzyć jednym poleceniem. Temat to temat 9 z listy (,,Kreator treści
+marketingowych z wykorzystaniem LLM''), który zgłosiłem jako pierwszy wybór.
+
+Wszystkie modele działają lokalnie w Ollamie, bez płatnych usług. Projekt ma dwa interfejsy korzystające z tego
+samego kodu -- polecenie \kod{marketer} w terminalu i aplikację webową w Gradio -- i uruchamia się jednym poleceniem
+w Dockerze. Projekt powstał zespołowo z Dawidem Olko.
+
+W propozycji tematu planowałem ocenę 3.0. Projekt realizuje ostatecznie wymagania do oceny 4.0:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\toprule
+Ocena & Wymaganie i realizacja & Rozdział \\
+\midrule
+3.0 & Ollama jako gotowe narzędzie, kroki konfiguracji, znaczenie parametrów z eksperymentem, generowanie tekstów
+      dla pojedynczego produktu (\kod{marketer write}, \kod{marketer compare}) & \ref{sec:srodowisko}, \ref{sec:parametry}, \ref{sec:generowanie} \\
+3.5 & Wielomodalność: model \kod{gemma3:4b} opisuje zdjęcie produktu, a model tekstowy pisze na tej podstawie tekst
+      (\kod{marketer image}) & \ref{sec:obrazy} \\
+4.0 & Automatyzacja: cały katalog z pliku CSV do pliku CSV, katalogu Markdown, raportu i wykresu, oraz warianty
+      kampanii (\kod{marketer batch}, \kod{marketer campaign}) & \ref{sec:katalog} \\
+\bottomrule
+\end{tabularx}
+\caption{Wymagania na oceny i miejsce ich realizacji.}
+\end{table}
+
+Projekt nie obejmuje rozmowy z modelem o plikach (4.5) ani wyszukiwania w dokumentach (RAG, 5.0). Kod jest
+w repozytorium \url{https://github.com/dawidolko/MarketingCreator-LLM-Python}. Wszystkie liczby i przykłady w tym
+sprawozdaniu pochodzą z prawdziwych uruchomień, a ich pliki są w katalogu \kod{examples/}.

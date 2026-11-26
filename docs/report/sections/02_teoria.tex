@@ -1,0 +1,27 @@
+\section{Krótko o teorii}
+
+\textbf{Model instrukcyjny} (tutaj Qwen 2.5 7B) po pretreningu był dostrojony do wykonywania poleceń. Dzięki temu
+nie dopisuje dalszego ciągu tekstu, jak GPT-2 z laboratorium 1, tylko odpowiada na polecenie ,,napisz slogan dla
+tego produktu''.
+
+\textbf{Inżynieria promptów} to dobór treści wysyłanej do modelu. W projekcie prompt ma dwie części:
+\begin{itemize}
+  \item \textbf{prompt systemowy} -- rola (,,doświadczony copywriter małego sklepu internetowego'') i zasady:
+        tylko podane fakty, bez wymyślonych cen, nagród i statystyk, bez zakazanych zwrotów, poprawny język,
+        odpowiedź wyłącznie w formacie JSON,
+  \item \textbf{wiadomość użytkownika} -- fakty o produkcie, reguła formatu z limitem długości, opis stylu marki,
+        język i słowo kluczowe, które musi pojawić się w tekście.
+\end{itemize}
+
+\textbf{Wymuszony format (structured output)}: Ollama przyjmuje w parametrze \kod{format} schemat JSON i ogranicza
+generowanie tak, żeby odpowiedź była z nim zgodna. Aplikacja zawsze dostaje pole \kod{text} (a dla posta także listę
+\kod{hashtags}), więc nie musi wycinać tekstu z luźnej odpowiedzi.
+
+\textbf{Parametry próbkowania} decydują o tym, jak model wybiera kolejne słowo: temperatura spłaszcza albo wyostrza
+rozkład prawdopodobieństwa, \kod{top\_p} i \kod{top\_k} zawężają wybór do najbardziej prawdopodobnych słów,
+\kod{repeat\_penalty} karze powtórzenia, a \kod{seed} ustala ziarno losowania. Ich wpływ na styl tekstu mierzę
+w rozdziale~\ref{sec:parametry} prostymi miarami z laboratorium 1: \textbf{TTR} (\emph{type-token ratio}, udział
+różnych słów), \textbf{distinct-2} (udział różnych par słów), liczbą wykrzykników i powtórzonych trójek słów.
+
+\textbf{Model wizyjny} (Gemma 3 4B) przyjmuje obraz razem z tekstem. Wykorzystuję go tylko do opisania produktu na
+zdjęciu, a tekst marketingowy pisze model tekstowy -- każdy model robi to, w czym jest lepszy.

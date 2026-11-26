@@ -1,0 +1,97 @@
+\newpage
+\section{Parametry Ollamy}
+\label{sec:parametry}
+
+Każde zapytanie do Ollamy ma obiekt \kod{options}. Wartości używane w aplikacji są w \kod{config.yaml}: sekcja
+\kod{generation} dla tekstów i sekcja \kod{vision} dla opisu zdjęć (niższa temperatura, bo opis ma być wierny, a nie
+kreatywny).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+Parametr & Wartość & Znaczenie \\
+\midrule
+\kod{temperature} & 0,8 (obraz 0,2) & dzieli logity przed losowaniem; mała wartość -- prawie zawsze wygrywa najbardziej
+  prawdopodobne słowo, duża -- rozkład się spłaszcza i tekst jest odważniejszy \\
+\kod{top\_p} & 0,9 & losowanie tylko z najmniejszego zbioru słów, których prawdopodobieństwa sumują się do
+  \kod{top\_p} \\
+\kod{top\_k} & 40 & losowanie tylko z \kod{top\_k} najbardziej prawdopodobnych słów; \kod{top\_k = 1} to
+  dekodowanie zachłanne \\
+\kod{repeat\_penalty} & 1,1 & obniża prawdopodobieństwo słów, które już wystąpiły \\
+\kod{seed} & 42 & stałe ziarno -- ten sam prompt i te same opcje dają ten sam tekst \\
+\kod{num\_ctx} & 4096 & okno kontekstu w tokenach: prompt, fakty o produkcie i odpowiedź \\
+\kod{num\_predict} & 400 & maksymalna liczba wygenerowanych tokenów \\
+\kod{stop} & brak & napisy, na których generowanie się kończy \\
+\kod{format} & schemat JSON & ogranicza generowanie do JSON-a zgodnego ze schematem \kod{Draft} \\
+\kod{keep\_alive} & 30 min & jak długo model zostaje w pamięci po ostatnim zapytaniu \\
+\bottomrule
+\end{tabularx}
+\caption{Parametry generowania w Ollamie.}
+\end{table}
+
+\subsection{Eksperyment}
+
+Skrypt \kod{scripts/parameter\_experiment.py} wysyła do \kod{qwen2.5:7b} te same zapytania z różnymi opcjami, bez
+stałego ziarna (poza testem ziarna), i mierzy styl tekstu. Wyniki są w \kod{examples/parameters/}. Miary są
+uśrednione z 5 powtórzeń (4 dla \kod{repeat\_penalty}).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Parametr & Wartość & Różnych wyników & Słów & TTR & Wykrzykników \\
+\midrule
+\kod{temperature} (post PL) & 0,1 & 5 z 5 & 55,8 & 0,90 & 2,0 \\
+ & 0,8 & 5 z 5 & 46,6 & 0,92 & 2,6 \\
+ & 1,5 & 5 z 5 & 50,0 & 0,93 & 2,0 \\
+\kod{top\_p} (slogan PL, $T=1$) & 0,2 & 2 z 5 & 7,4 & 1,00 & 0,0 \\
+ & 1,0 & 5 z 5 & 7,0 & 1,00 & 0,0 \\
+\kod{top\_k} (slogan PL, $T=1$) & 1 & 1 z 5 & 7,0 & 1,00 & 0,0 \\
+ & 100 & 5 z 5 & 6,4 & 1,00 & 0,4 \\
+\kod{repeat\_penalty} (opis EN) & 1,0 & 4 z 4 & 42,8 & 0,90 & 0,00 \\
+ & 1,6 & 4 z 4 & 31,5 & 0,99 & 0,75 \\
+\bottomrule
+\end{tabular}
+\caption{Wpływ parametrów próbkowania na styl tekstu.}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth} X@{}}
+\toprule
+Test & Wynik \\
+\midrule
+\kod{seed}, 3 slogany przy $T=0{,}9$ & z ziarnem 42: 1 różny na 3, bez ziarna: 3 różne na 3 \\
+\kod{num\_predict = 20} dla posta & JSON urwany w połowie, dwie próby nieudane -- tekst zgłoszony jako błąd \\
+\kod{num\_ctx} 2048 / 8192, krótki prompt & 0,79 s / 0,78 s -- przy krótkim prompcie rozmiar okna nie zmienia czasu \\
+\kod{stop = ["!"]}, slogan bez schematu & bez: ,,Blast Off with Echo Air!'', z \kod{stop}: ,,Blast Off with Echo Air'' \\
+\kod{format}: brak / \kod{"json"} / schemat, 5 sloganów & poprawnych odpowiedzi: 0 / 0 / 5 na 5 \\
+\bottomrule
+\end{tabularx}
+\caption{Pozostałe parametry.}
+\end{table}
+
+Co z tego wynika:
+\begin{itemize}
+  \item Przy krótkim tekście (slogan) najsilniej działają \kod{top\_k} i \kod{top\_p}: przy \kod{top\_k = 1} model pięć
+        razy napisał ten sam slogan, przy \kod{top\_p = 0{,}2} -- tylko dwa różne. Szerszy wybór daje pięć różnych.
+  \item Przy dłuższym poście nawet temperatura 0,1 dała pięć różnych tekstów, bo bez ziarna wystarczy jedna inna
+        decyzja na początku, żeby reszta poszła inną drogą. Do powtarzalności potrzebne jest ziarno, nie tylko niska
+        temperatura.
+  \item Wyższa kara za powtórzenia skróciła opis (42,8 $\rightarrow$ 31,5 słowa) i podniosła TTR do 0,99, ale dodała
+        wykrzykniki -- model omija powtórzenia, sięgając po inne środki wyrazu.
+  \item Bez schematu i w trybie \kod{"json"} model odpowiadał poprawnym JSON-em (prompt o to prosi), ale z polem
+        \kod{slogan} zamiast \kod{text}, np. \kod{\{"slogan": "Butelka filtrująca - czysta woda na trase!"\}}, więc
+        aplikacja nie mogła go odczytać. Dopiero schemat narzucił nazwę pola i dał 5 poprawnych odpowiedzi na 5.
+\end{itemize}
+
+Ten sam eksperyment można powtórzyć dla dowolnego produktu w zakładce \emph{Parameters} albo poleceniem
+\kod{marketer compare}:
+
+\zrzut{compare}{Wynik: \kod{marketer compare temperature --low 0.1 --high 1.5} dla sloganu.}
+
+\zrzut{code_metrics}{Kod: miary stylu (\kod{metrics.py}).}

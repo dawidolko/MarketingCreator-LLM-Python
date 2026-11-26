@@ -1,0 +1,61 @@
+\section{Konfiguracja środowiska}
+\label{sec:srodowisko}
+
+Projekt uruchamiałem na MacBooku Pro M3 Pro z 18 GB pamięci. Ollama 0.32.6 działa natywnie (Metal), aplikacja
+w Pythonie 3.12. Dokładne wersje bibliotek są przypięte w \kod{requirements.txt}.
+
+\subsection{Docker}
+
+Plik \kod{.tools/docker/docker-compose.yml} ma trzy usługi:
+\begin{itemize}
+  \item \kod{ollama} -- oficjalny obraz \kod{ollama/ollama:0.32.6}, modele trzymane w wolumenie \kod{ollama},
+  \item \kod{models} -- uruchamia się raz, pobiera oba modele (\kod{ollama pull}) i kończy działanie,
+  \item \kod{app} -- lekki obraz z aplikacją (Python 3.12 bez PyTorcha, bo wszystkie modele działają w Ollamie),
+        startuje po pobraniu modeli i wystawia aplikację webową na porcie 7870.
+\end{itemize}
+
+\begin{verbatim}
+docker compose -f .tools/docker/docker-compose.yml up --build
+docker compose -f .tools/docker/docker-compose.yml exec app marketer check
+\end{verbatim}
+
+Na macOS Docker nie ma dostępu do GPU, więc kontener aplikacji może korzystać z Ollamy zainstalowanej natywnie
+(zmienna \kod{OLLAMA\_HOST} wskazuje na \kod{host.docker.internal}). Skrypt \kod{start.sh} wybiera ten wariant sam,
+gdy wykryje działającą Ollamę; \kod{start.bat} uruchamia cały stos w Windows.
+
+\subsection{Python bez Dockera}
+
+\begin{verbatim}
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e .
+ollama pull qwen2.5:7b
+ollama pull gemma3:4b
+marketer check
+\end{verbatim}
+
+Ustawienia są w dwóch plikach: \kod{config.yaml} (modele, parametry generowania, limity długości każdego formatu,
+lista zakazanych zwrotów, ścieżki) i \kod{.env} (adres Ollamy i nazwy modeli, wzór w \kod{.env.example}).
+
+\zrzut{code_settings}{Kod: wczytanie ustawień (\kod{config.py}).}
+
+\zrzut{check}{Wynik: \kod{marketer check}.}
+
+\subsection{Modele}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Rola & Model & Rozmiar & Dlaczego \\
+\midrule
+tekst & \kod{qwen2.5:7b} & 4,7 GB & pisze po polsku i po angielsku, trzyma się schematu JSON \\
+obraz & \kod{gemma3:4b} & 3,3 GB & opisuje zdjęcia, mieści się w pamięci razem z modelem tekstowym \\
+\bottomrule
+\end{tabular}
+\caption{Modele użyte w projekcie.}
+\end{table}
+
+\zrzut{code_llm}{Kod: klient Ollamy (\kod{llm.py}).}

@@ -1,0 +1,29 @@
+\newpage
+\section{Tekst ze zdjęcia produktu (3.5)}
+\label{sec:obrazy}
+
+Ocena zdjęcia ma dwa kroki. Model wizyjny \kod{gemma3:4b} dostaje zdjęcie i polecenie opisania produktu jako JSON:
+nazwa, kategoria, kolory, 3--5 widocznych cech i zastosowanie. Ten opis staje się zwykłym produktem, dla którego model
+tekstowy pisze tekst tak samo jak dla produktu wpisanego ręcznie. Schemat JSON jest wymuszony także dla modelu
+wizyjnego.
+
+\zrzut{code_vision}{Kod: zdjęcie $\rightarrow$ opis $\rightarrow$ tekst (\kod{vision.py}).}
+
+Zdjęcia testowe narysowałem skryptem w Pillow -- to proste rysunki produktów na jednolitym tle:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{products.png}
+  \caption{Sześć zdjęć testowych: kubek, but do biegania, słuchawki, plecak, lampka biurkowa, butelka.}
+\end{figure}
+
+\zrzut{image_sneaker}{Wynik: \kod{marketer image data/images/sneaker.png --format post --voice playful}.}
+
+\zrzut{image_lamp_en}{Wynik: \kod{marketer image data/images/lamp.png --format headline --lang en}.}
+
+Skrypt \kod{scripts/image\_examples.py} przeprowadził tę drogę dla wszystkich sześciu zdjęć (wyniki
+w \kod{examples/images/}). Pięć z sześciu tekstów przeszło wszystkie kontrole; opis kubka miał 34 słowa przy
+minimum 35. Model wizyjny poprawnie rozpoznał każdy produkt i jego kolory, ale opisuje też cechy samego rysunku
+(,,wyraźny cień sugerujący trójwymiarowość'', ,,solid colour fill'') i czasem dopowiada rzeczy, których nie ma -- na
+bucie zobaczył ,,zameczki'' i ,,skórę lub imitację skóry''. Model tekstowy przenosi te cechy do tekstu, więc tekst ze
+zdjęcia warto przejrzeć dokładniej niż tekst z wpisanych cech. Jedno zdjęcie z dwoma modelami trwało 13--20 sekund.

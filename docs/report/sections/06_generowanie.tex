@@ -1,0 +1,44 @@
+\newpage
+\section{Teksty dla jednego produktu (3.0)}
+\label{sec:generowanie}
+
+\subsection{Format odpowiedzi i prompt}
+
+Model ma odpowiedzieć JSON-em zgodnym z klasą \kod{Draft}: pole \kod{text}, a dla posta także \kod{hashtags}. Ten sam
+schemat trafia do Ollamy w parametrze \kod{format}. Walidator porządkuje hashtagi (dodaje \kod{\#}, usuwa znaki
+interpunkcyjne i powtórzenia), a hashtagi, które model zostawił na końcu treści posta, kod przenosi do osobnego pola.
+
+\zrzut{code_schema}{Kod: schemat odpowiedzi (\kod{schema.py}).}
+
+Wiadomość użytkownika składa się z faktów o produkcie, reguły formatu z limitem długości (np. hasło 15--70 znaków,
+opis 35--90 słów, post 30--130 słów i 2--5 hashtagów), opisu stylu marki, języka i słowa kluczowego. Limity są
+w \kod{config.yaml}, więc można je zmienić bez ruszania kodu.
+
+\zrzut{code_prompt}{Kod: wiadomość z faktami i regułami (\kod{prompts.py}).}
+
+Jeśli odpowiedzi nie da się odczytać, zapytanie jest ponawiane raz, a potem wynik dostaje opis błędu zamiast wyjątku
+-- przetwarzanie katalogu nie zatrzymuje się na jednym produkcie.
+
+\zrzut{code_generate}{Kod: zapytanie z ponowieniem (\kod{generate.py}).}
+
+\subsection{Automatyczne kontrole}
+
+Każdy tekst przechodzi pięć prostych kontroli. Długość liczona jest w znakach (hasło) albo w słowach. Słowo kluczowe
+porównuję po rdzeniach słów, bo polska odmiana zmienia końcówki: ,,kubek termiczny'' zostaje znaleziony
+w ,,kubka termicznego''. Język rozpoznaję po polskich literach i częstych krótkich słowach.
+
+\zrzut{code_quality}{Kod: kontrole jakości (\kod{quality.py}).}
+
+\subsection{Przykłady}
+
+\zrzut{write_headphones}{Wynik: \kod{marketer write --id 4} -- cztery formaty dla słuchawek, styl swobodny.}
+
+\zrzut{write_mug_en}{Wynik: \kod{marketer write --id 11 --format post --voice playful} -- post po angielsku.}
+
+\zrzut{write_typed}{Wynik: produkt wpisany w poleceniu, opis w stylu oficjalnym.}
+
+Hasło, slogan i opis dla słuchawek przeszły wszystkie kontrole. Post nie przeszedł dwóch: model napisał ,,słuchawek''
+i ,,Echo Air'', ale nie użył całej frazy ,,słuchawki bezprzewodowe'', i dał 6 hashtagów przy limicie 5 (część z nich
+zostawił na końcu treści, a kod przeniósł je do pola hashtagów). Kontrole nie oceniają, czy tekst jest dobry --
+wskazują konkretną rzecz do poprawy. Widać też słabość modelu 7B w języku polskim: zdarzają się błędy odmiany
+i dziwne sformułowania, a w trybie swobodnym model chętnie dodaje emoji.
