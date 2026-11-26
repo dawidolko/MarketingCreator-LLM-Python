@@ -1,10 +1,35 @@
-\newcommand{\zrzut}[2]{%
-  \begin{figure}[H]
-    \centering
-    \setlength{\fboxsep}{2pt}%
-    \fcolorbox{black!25}{white}{\includegraphics[width=\dimexpr\linewidth-6pt\relax,height=0.8\textheight,keepaspectratio]{#1}}
-    \caption{#2}
-    \label{fig:#1}
-  \end{figure}}
-
 \newcommand{\kod}[1]{\texttt{\hyphenchar\font=`\-\relax #1}}
+
+\tcbset{
+  zrzut/.style={
+    enhanced, breakable=false, arc=2.5mm, boxrule=0.8pt, colback=paper,
+    left=2mm, right=2mm, top=2mm, bottom=1.5mm, toptitle=1.2mm, bottomtitle=1.2mm,
+    fonttitle=\small\bfseries, coltitle=white, before skip=10pt, after skip=12pt,
+    segmentation style={black!15, solid}, fontlower=\small
+  }
+}
+
+\newcommand{\obraz}[1]{\centering\includegraphics[width=\linewidth,height=0.6\textheight,keepaspectratio]{#1}}
+
+\newcommand{\wynik}[3]{%
+  \begin{tcolorbox}[zrzut, colframe=coral, colbacktitle=coral,
+      title={Polecenie\quad\mdseries\kod{#2}}]
+    \obraz{#1}
+    \tcblower
+    \textbf{\textcolor{coral}{Wynik.}} #3
+  \end{tcolorbox}}
+
+\newcommand{\kodzrzut}[3]{%
+  \begin{tcolorbox}[zrzut, colframe=violet, colbacktitle=violet,
+      title={Kod\quad\mdseries\kod{src/marketer/#2}}]
+    \obraz{#1}
+    \tcblower
+    #3
+  \end{tcolorbox}}
+
+\newcommand{\widok}[2]{%
+  \begin{tcolorbox}[zrzut, colframe=ink, colbacktitle=ink, title={Aplikacja webowa}]
+    \obraz{#1}
+    \tcblower
+    #2
+  \end{tcolorbox}}

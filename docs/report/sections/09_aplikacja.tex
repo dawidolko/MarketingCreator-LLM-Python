@@ -3,19 +3,25 @@
 \label{sec:aplikacja}
 
 Polecenie \kod{marketer web} (w Dockerze uruchamiane automatycznie) startuje aplikację Gradio pod adresem
-\url{http://localhost:7870}. Nagłówek pokazuje modele i to, czy Ollama odpowiada. Każda zakładka jest osobnym plikiem
-w \kod{src/marketer/web/tabs/} i korzysta z tej samej klasy \kod{Creator} co terminal. Każdy tekst ma postać karty
-z formatem, stylem, językiem, czasem i kontrolami w postaci zielonych albo czerwonych etykiet. Przyciski nad nagłówkiem
-przełączają język interfejsu (PL / EN) oraz motyw jasny i ciemny.
+\url{http://localhost:7870}. U góry strony jest przyklejony pasek z nazwą aplikacji, przyciskami pięciu widoków oraz
+przełącznikami języka interfejsu (PL / EN) i motywu jasnego lub ciemnego. Przełączenie widoku dzieje się w samej
+przeglądarce, bez zapytania do serwera, więc strona nie przeskakuje, a przeglądarka pamięta wybrany widok, język
+i motyw. Pod paskiem duży nagłówek mówi, do czego służy otwarty widok, a niżej widać modele i to, czy Ollama odpowiada.
 
-\zrzut{web_01_write}{Zakładka \emph{Write copy}: cztery formaty dla słuchawek, każda karta z kontrolami.}
+Każdy widok jest osobnym plikiem w \kod{src/marketer/web/tabs/} i korzysta z tej samej klasy \kod{Creator} co
+terminal. W widoku \emph{Write copy} dane wpisuje się w trzech ponumerowanych krokach: produkt, głos marki i język,
+formaty. Teksty pojawiają się obok jako siatka kart, a każdy format ma własny kolor. Karta pokazuje liczbę znaków
+i słów, wynik każdej kontroli jako małą zieloną albo czerwoną kropkę (po najechaniu widać powód) oraz przycisk, który
+kopiuje tekst razem z hashtagami do schowka.
 
-\zrzut{web_02_photo}{Zakładka \emph{From a photo}: opis zdjęcia buta i tekst napisany na jego podstawie.}
+\widok{web_01_write}{\emph{Write copy}: brief w trzech krokach i cztery formaty dla słuchawek.}
 
-\zrzut{web_03_catalogue}{Zakładka \emph{Catalogue}: statystyki, wykres, pliki i tabela dla trzech produktów.}
+\widok{web_02_photo}{\emph{From a photo}: co model wizyjny zobaczył na zdjęciu buta i tekst napisany na tej podstawie.}
 
-\zrzut{web_04_campaign}{Zakładka \emph{Campaign}: sześć wariantów sloganu.}
+\widok{web_03_catalogue}{\emph{Catalogue}: statystyki, wykres, pliki i tabela dla trzech produktów.}
 
-\zrzut{web_05_parameters}{Zakładka \emph{Parameters}: porównanie temperatur i tabela parametrów.}
+\widok{web_04_campaign}{\emph{Campaign}: sześć wariantów sloganu.}
 
-\zrzut{web_06_polish_dark}{Interfejs po polsku w motywie ciemnym.}
+\widok{web_05_parameters}{\emph{Parameters}: porównanie temperatur i tabela parametrów.}
+
+\widok{web_06_polish_dark}{Interfejs po polsku w motywie ciemnym.}

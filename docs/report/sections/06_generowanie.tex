@@ -8,18 +8,18 @@ Model ma odpowiedzieć JSON-em zgodnym z klasą \kod{Draft}: pole \kod{text}, a 
 schemat trafia do Ollamy w parametrze \kod{format}. Walidator porządkuje hashtagi (dodaje \kod{\#}, usuwa znaki
 interpunkcyjne i powtórzenia), a hashtagi, które model zostawił na końcu treści posta, kod przenosi do osobnego pola.
 
-\zrzut{code_schema}{Kod: schemat odpowiedzi (\kod{schema.py}).}
+\kodzrzut{code_schema}{schema.py}{Schemat odpowiedzi.}
 
 Wiadomość użytkownika składa się z faktów o produkcie, reguły formatu z limitem długości (np. hasło 15--70 znaków,
 opis 35--90 słów, post 30--130 słów i 2--5 hashtagów), opisu stylu marki, języka i słowa kluczowego. Limity są
 w \kod{config.yaml}, więc można je zmienić bez ruszania kodu.
 
-\zrzut{code_prompt}{Kod: wiadomość z faktami i regułami (\kod{prompts.py}).}
+\kodzrzut{code_prompt}{prompts.py}{Wiadomość z faktami i regułami.}
 
 Jeśli odpowiedzi nie da się odczytać, zapytanie jest ponawiane raz, a potem wynik dostaje opis błędu zamiast wyjątku
 -- przetwarzanie katalogu nie zatrzymuje się na jednym produkcie.
 
-\zrzut{code_generate}{Kod: zapytanie z ponowieniem (\kod{generate.py}).}
+\kodzrzut{code_generate}{generate.py}{Zapytanie z ponowieniem.}
 
 \subsection{Automatyczne kontrole}
 
@@ -27,15 +27,15 @@ Każdy tekst przechodzi pięć prostych kontroli. Długość liczona jest w znak
 porównuję po rdzeniach słów, bo polska odmiana zmienia końcówki: ,,kubek termiczny'' zostaje znaleziony
 w ,,kubka termicznego''. Język rozpoznaję po polskich literach i częstych krótkich słowach.
 
-\zrzut{code_quality}{Kod: kontrole jakości (\kod{quality.py}).}
+\kodzrzut{code_quality}{quality.py}{Kontrole jakości.}
 
 \subsection{Przykłady}
 
-\zrzut{write_headphones}{Wynik: \kod{marketer write --id 4} -- cztery formaty dla słuchawek, styl swobodny.}
+\wynik{write_headphones}{marketer write --id 4 --voice casual}{Cztery formaty dla słuchawek, styl swobodny.}
 
-\zrzut{write_mug_en}{Wynik: \kod{marketer write --id 11 --format post --voice playful} -- post po angielsku.}
+\wynik{write_mug_en}{marketer write --id 11 --format post --voice playful}{Post po angielsku.}
 
-\zrzut{write_typed}{Wynik: produkt wpisany w poleceniu, opis w stylu oficjalnym.}
+\wynik{write_typed}{marketer write --name "Świeca sojowa Las" --features "wosk sojowy;zapach jodły;40 godzin palenia" --keyword "świeca sojowa" --format description --voice formal}{Produkt wpisany w poleceniu, opis w stylu oficjalnym.}
 
 Hasło, slogan i opis dla słuchawek przeszły wszystkie kontrole. Post nie przeszedł dwóch: model napisał ,,słuchawek''
 i ,,Echo Air'', ale nie użył całej frazy ,,słuchawki bezprzewodowe'', i dał 6 hashtagów przy limicie 5 (część z nich

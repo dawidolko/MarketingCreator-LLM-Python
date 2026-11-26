@@ -4,14 +4,14 @@
 
 \subsection{Cały katalog z pliku CSV}
 
-Polecenie \kod{marketer batch} wczytuje plik CSV z produktami (wymagana jest tylko kolumna \kod{name}), pisze wybrane
+Polecenie \kod{marketer batch data/products.csv --limit 2 --formats headline,slogan -o out/shot} wczytuje plik CSV z produktami (wymagana jest tylko kolumna \kod{name}), pisze wybrane
 formaty dla każdego produktu w jego własnym języku i pokazuje pasek postępu. Wynik to cztery pliki: CSV z każdym
 tekstem i wynikiem kontroli, katalog w Markdown pogrupowany po produktach (gotowy do wklejenia na stronę sklepu),
 raport tekstowy z odsetkiem zaliczonych kontroli i wykres SVG.
 
-\zrzut{code_batch}{Kod: przetwarzanie katalogu (\kod{batch.py}).}
+\kodzrzut{code_batch}{batch.py}{Przetwarzanie katalogu.}
 
-\zrzut{batch_small}{Wynik: \kod{marketer batch} dla dwóch produktów i dwóch formatów (pełny przebieg poniżej).}
+\wynik{batch_small}{marketer batch data/products.csv --limit 2 --formats headline,slogan -o out/shot}{Dwa produkty i dwa formaty (pełny przebieg poniżej).}
 
 Pełny przebieg na 20 produktach i czterech formatach (80 tekstów, styl swobodny) trwał około 4 minut, średnio 2,9 s
 na tekst. Wyniki są w \kod{examples/batch/}:
@@ -58,6 +58,6 @@ Polecenie \kod{marketer campaign} pisze sześć wariantów jednego formatu dla j
 dwóch temperaturach (0,4 i 1,0). Warianty, które przeszły wszystkie kontrole, są na górze, a w ich obrębie te
 o największej różnorodności słów. Wybór tekstu zostaje dla człowieka.
 
-\zrzut{code_campaign}{Kod: warianty kampanii (\kod{campaign.py}).}
+\kodzrzut{code_campaign}{campaign.py}{Warianty kampanii.}
 
-\zrzut{campaign}{Wynik: \kod{marketer campaign --id 6 --format slogan}.}
+\wynik{campaign}{marketer campaign --id 6 --format slogan -o examples/campaign/running\_shoes\_slogan.csv}{Sześć wariantów sloganu dla butów do biegania.}

@@ -3,33 +3,66 @@
   \usepackage[T1]{fontenc}
   \usepackage[utf8]{inputenc}
   \usepackage{lmodern}
+  \renewcommand{\familydefault}{\sfdefault}
 \else
   \usepackage{fontspec}
+  \setmainfont{texgyreheros}[
+    Extension=.otf,
+    UprightFont=*-regular,
+    BoldFont=*-bold,
+    ItalicFont=*-italic,
+    BoldItalicFont=*-bolditalic
+  ]
+  \setsansfont{texgyreheros}[
+    Extension=.otf,
+    UprightFont=*-regular,
+    BoldFont=*-bold,
+    ItalicFont=*-italic,
+    BoldItalicFont=*-bolditalic
+  ]
 \fi
 \usepackage[polish]{babel}
-\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[a4paper,margin=2.2cm,footskip=1.2cm]{geometry}
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{amsmath}
 \usepackage{tabularx}
-\usepackage{xcolor}
-\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[table]{xcolor}
 \usepackage{enumitem}
 \usepackage{microtype}
 \usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
 \usepackage[hidelinks]{hyperref}
+
+\definecolor{coral}{HTML}{FF5A5F}
+\definecolor{violet}{HTML}{7C5CFF}
+\definecolor{ink}{HTML}{1D1D1F}
+\definecolor{paper}{HTML}{FBF8F4}
+\definecolor{muted}{HTML}{6F6A64}
+
+\usepackage[font=small,labelfont={bf,color=coral}]{caption}
 
 \graphicspath{{img/}}
 \setlist{itemsep=2pt,topsep=4pt}
-\setlength{\parskip}{4pt}
+\setlength{\parskip}{5pt}
 \setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.15}
+
+\titleformat{\section}{\Large\bfseries\color{coral}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\textcolor{coral}{\thesubsection}}{0.7em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{ink}}{\textcolor{coral}{\thesubsubsection}}{0.6em}{}
+\titlespacing*{\section}{0pt}{6pt}{12pt}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
 
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\small Projekt -- Kreator treści marketingowych z wykorzystaniem LLM}
-\rhead{\small Maksymilian Przypek}
-\cfoot{\thepage}
-\setlength{\headheight}{14pt}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.6pt}
+\renewcommand{\footrule}{{\color{coral}\hrule width\headwidth height\footrulewidth\vskip 6pt}}
+\fancyfoot[L]{\footnotesize\color{muted}Kreator treści marketingowych z wykorzystaniem LLM \quad\textbar\quad Maksymilian Przypek}
+\fancyfoot[R]{\footnotesize\bfseries\color{coral}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\footnotesize\bfseries\color{coral}\thepage}}

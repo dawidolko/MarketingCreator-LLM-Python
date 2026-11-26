@@ -7,7 +7,7 @@ nazwa, kategoria, kolory, 3--5 widocznych cech i zastosowanie. Ten opis staje si
 tekstowy pisze tekst tak samo jak dla produktu wpisanego ręcznie. Schemat JSON jest wymuszony także dla modelu
 wizyjnego.
 
-\zrzut{code_vision}{Kod: zdjęcie $\rightarrow$ opis $\rightarrow$ tekst (\kod{vision.py}).}
+\kodzrzut{code_vision}{vision.py}{Zdjęcie $\rightarrow$ opis $\rightarrow$ tekst.}
 
 Zdjęcia testowe narysowałem skryptem w Pillow -- to proste rysunki produktów na jednolitym tle:
 
@@ -17,9 +17,9 @@ Zdjęcia testowe narysowałem skryptem w Pillow -- to proste rysunki produktów 
   \caption{Sześć zdjęć testowych: kubek, but do biegania, słuchawki, plecak, lampka biurkowa, butelka.}
 \end{figure}
 
-\zrzut{image_sneaker}{Wynik: \kod{marketer image data/images/sneaker.png --format post --voice playful}.}
+\wynik{image_sneaker}{marketer image data/images/sneaker.png --format post --voice playful}{Opis zdjęcia buta i post napisany na jego podstawie.}
 
-\zrzut{image_lamp_en}{Wynik: \kod{marketer image data/images/lamp.png --format headline --lang en}.}
+\wynik{image_lamp_en}{marketer image data/images/lamp.png --format headline --lang en}{Hasło po angielsku na podstawie zdjęcia lampki.}
 
 Skrypt \kod{scripts/image\_examples.py} przeprowadził tę drogę dla wszystkich sześciu zdjęć (wyniki
 w \kod{examples/images/}). Pięć z sześciu tekstów przeszło wszystkie kontrole; opis kubka miał 34 słowa przy
