@@ -1,0 +1,203 @@
+{
+  "model": "qwen2.5:7b",
+  "runs": 5,
+  "product_pl": "Słuchawki bezprzewodowe Echo Air",
+  "product_en": "Wireless headphones Echo Air",
+  "temperature": {
+    "0.1": {
+      "words": 55.8,
+      "chars": 420.6,
+      "ttr": 0.9,
+      "distinct_2": 1.0,
+      "exclamations": 2.0,
+      "emoji": 0.6,
+      "repeated_triples": 0.0,
+      "runs": 5,
+      "distinct_outputs": 5,
+      "examples": [
+        "Czy jesteś w poszukiwaniu słuchawek, które sprawią, że podróż i słuchać podcastów stało się nie tylko wygodne, ale i niesamowite? Nasze słuchawki bezprzewodowe Echo Air oferują 30 godzin pracy na baterii! 🌟 Składana konstrukcja i szybkie ładowanie USB-C sprawiają, że są idealne dla podróżujących. Aktywna redukcja szumów daje ci pełną uwagę do swojego podcastu. Czekamy na Was w sklepie!\n\n#słuchawkibezprzewodowe #podcasty #trwałaakumulator #aktywnareszta",
+        "Czy jesteś w poszukiwaniu słuchawek, które będą cię nie przestraszać podczas podróży? Echo Air to idealne słuchawki bezprzewodowe z 30 godzinami pracy na baterii i aktywną redukcją szumów! Składana konstrukcja i szybkie ładowanie USB-C sprawią, że będą one twoim najlepszym towarzyszem w podróży i słuchaniu podcastów. Daj im szansę i zadbaj o swoje uszy! 🎧\n\n#słuchawkibezprzewodowe #podróżezakochanymuzyką #podcasty #uszy #technologia",
+        "Czy jesteś w poszukiwaniu słuchawek, które sprawią, że podróż i słuchać podcastów stało się nie tylko wygodne, ale i niezwykle spokojne? Słuchawki bezprzewodowe Echo Air oferują 30 godzin pracy na baterii i aktywną redukcję szumów! Składana konstrukcja i szybkie ładowanie USB-C sprawiają, że są idealne dla podróżujących. Daj im szansę i zmień sposób, w jaki słuchasz! 🎧\n\n#słuchawkibezprzewodowe #podcastomobile #trwałaakumulator #aktywnaredukcjaszumów"
+      ]
+    },
+    "0.8": {
+      "words": 46.6,
+      "chars": 364.2,
+      "ttr": 0.92,
+      "distinct_2": 1.0,
+      "exclamations": 2.6,
+      "emoji": 1.2,
+      "repeated_triples": 0.0,
+      "runs": 5,
+      "distinct_outputs": 5,
+      "examples": [
+        "Czy sensownie spędzasz czas w podróżach czy słuchać podcastów? Spróbuj nowych słuchawek bezprzewodowych Echo Air - 30 godzin pracy na baterii i aktywna redukcja szumów! Składana konstrukcja i szybkie ładowanie USB-C. Idealne dla ciebie! 🎧 Czy możesz się pozwolić na lepsze? Znajdź je już dzisiaj w naszej sklepie!\n\n#słuchawkibezprzewodowe #podcastowcy #trwałytrip #goodtravelgear",
+        "Słuchaj swobodnie i wolontärnie ze swoimi słuchawkami Echo Air - teraz już z aktywną redukcją szumów! Wszystko, co potrzebujesz na trwałe jazdze, w jednej przewożnej uszy. Ładuj szybciej niż kawę i słuchaj do 30 godzin bez przerwy 🍫 Czekasz? Przekaż swoje opinie już teraz!\n\n#słuchawkibezprzewodowe #aktywnaredukcjaszumów #podcasty #szybkieładowanie",
+        "Skorzystaj z wolności i gwarancji 30 godzin pracy na baterii! Nasze słuchawki bezprzewodowe Echo Air to perfekcyjne partnerstwo dla podróżujących i miłośników podcastów 🌟 Czy jest Cię w tym zainteresowane? Daj im szansę i pozna zalety aktywnej redukcji szumów i szybkiego ładowania USB-C! Zadbaj o swoją słuchawkę today! 💡\n\n#słuchawkibezprzewodowe #aktywna_redukacja_szumu #podcasters_pl #pilne_inwestycje"
+      ]
+    },
+    "1.5": {
+      "words": 50.0,
+      "chars": 413.6,
+      "ttr": 0.93,
+      "distinct_2": 1.0,
+      "exclamations": 2.0,
+      "emoji": 0.8,
+      "repeated_triples": 0.0,
+      "runs": 5,
+      "distinct_outputs": 5,
+      "examples": [
+        "Czy szukasz praktycznych słuchawek idealnych dla podróżów i wysłuchań podcastów? SłuchawkiEcho Air oferują 30 godzin pracy na baterii i aktywną redukcję szumów. Składana konstrukcja sprawia, że są idealne do przenoszenia, a szybkie ładowanie USB-C to nie przeszkoda! Co czekasz? Zadaj się z tym setką!\n\n#słuchawkibezprzewodowe #podcastoterminowy #aktywnaredukcjaszumów #paczeknieośladane #akcesoriaelektroniczne",
+        "Czy przerwa na poduszki nie jest już sprawą historii? Słuchawki bezprzewodowe Echo Air oferują 30 godzin pracy i aktywną redukcję szumów, idealne dla podróżnych lub słuchaczy podcastów. Składana konstrukcja i szybkie ładowanie USB-C sprawiają, że to urządzenie jest idealne do noszenia długoterminowo. Czy czekasz na lepsze słuchawki? Przejdź do strony internetowej już teraz! 📡\n\n#słuchawkibezprzewodowe #podczasprzemyśle #soundgoodgo",
+        "Masz chwilę? 🌟 Wyprawiamy się na wycieczkę lub chcesz przygotować się do kolejnego podcastu? Nasze słuchawkiEcho Air są idealne! Oferują 30 godzin kontynuowanej pracy i aktywną redukcję szumów. Zaskoczą Cię też szybkie ładowanie USB-C i składana konstrukcja – łatwe do noszenia, gdziekolwiek jedziecie. Dodaj je do koszyka i pojeżdżaj z muzyką na baterii! 🎧\n\n#słuchawkibezprzewodowe #podcast #jazdaulubimy #musicontherooff"
+      ]
+    }
+  },
+  "top_p": {
+    "0.2": {
+      "words": 7.4,
+      "chars": 52.0,
+      "ttr": 1.0,
+      "distinct_2": 1.0,
+      "exclamations": 0.0,
+      "emoji": 1.0,
+      "repeated_triples": 0.0,
+      "runs": 5,
+      "distinct_outputs": 2,
+      "examples": [
+        "Słuchawki Echo Air - niezwykle dobre i praktyczne 🎧",
+        "Słuchawki Echo Air - niezwykle dobre i wolne od szumów 🎧",
+        "Słuchawki Echo Air - niezwykle dobre i praktyczne 🎧"
+      ]
+    },
+    "1.0": {
+      "words": 7.0,
+      "chars": 54.4,
+      "ttr": 1.0,
+      "distinct_2": 1.0,
+      "exclamations": 0.0,
+      "emoji": 0.6,
+      "repeated_triples": 0.0,
+      "runs": 5,
+      "distinct_outputs": 5,
+      "examples": [
+        "Sluchawki bezprzewodoweEcho Air - nasze najlepsze atrakcje 🇵🇱",
+        "Słuchawki Echo Air - idealne do podróży 🎧",
+        "Słuchawki Echo Air - podnoszą cię powietrze 🚀"
+      ]
+    }
+  },
+  "top_k": {
+    "1": {
+      "words": 7.0,
+      "chars": 51.0,
+      "ttr": 1.0,
+      "distinct_2": 1.0,
+      "exclamations": 0.0,
+      "emoji": 1.0,
+      "repeated_triples": 0.0,
+      "runs": 5,
+      "distinct_outputs": 1,
+      "examples": [
+        "Słuchawki Echo Air - niezwykle dobre i praktyczne 🎧",
+        "Słuchawki Echo Air - niezwykle dobre i praktyczne 🎧",
+        "Słuchawki Echo Air - niezwykle dobre i praktyczne 🎧"
+      ]
+    },
+    "100": {
+      "words": 6.4,
+      "chars": 51.6,
+      "ttr": 1.0,
+      "distinct_2": 1.0,
+      "exclamations": 0.4,
+      "emoji": 0.6,
+      "repeated_triples": 0.0,
+      "runs": 5,
+      "distinct_outputs": 5,
+      "examples": [
+        "Słuchawki bezprzewodowe Echo Air - nasze usiąść, twoje uroczyste podróże 🎧",
+        "Słuchawki Echo Air - nie przestawiaj muzyki!",
+        "SłuchawkiEchoAir - idealne dla podróży 🎧"
+      ]
+    }
+  },
+  "repeat_penalty": {
+    "1.0": {
+      "words": 42.75,
+      "chars": 277.75,
+      "ttr": 0.9,
+      "distinct_2": 1.0,
+      "exclamations": 0.0,
+      "emoji": 0.5,
+      "repeated_triples": 0.0,
+      "runs": 4,
+      "distinct_outputs": 4,
+      "examples": [
+        "Echo Air wireless headphones are perfect for travellers and podcast listeners with their 30-hour battery, active noise cancelling, and foldable design. Charge them quickly via USB-C and enjoy clear audio on the go 🎧",
+        "Experience crystal clear sound with the Echo Air wireless headphones. Perfect for long flights or marathon podcast sessions, they offer 30-hour battery life, active noise cancelling, and foldable design for easy storage. Fast USB-C charging means you're back in the game in no time. Whether you're a traveller or a podcast listener, Echo Air has got you covered.",
+        "Experience crystal clear sound with the Echo Air wireless headphones. Enjoy up to 30 hours of battery life, active noise cancelling for a serene listening experience, and a foldable design for easy carrying. Charge quickly via USB-C. Perfect for travellers and podcast listeners 🎧"
+      ]
+    },
+    "1.6": {
+      "words": 31.5,
+      "chars": 210.5,
+      "ttr": 0.99,
+      "distinct_2": 1.0,
+      "exclamations": 0.75,
+      "emoji": 0.5,
+      "repeated_triples": 0.0,
+      "runs": 4,
+      "distinct_outputs": 4,
+      "examples": [
+        "[Echo Air Wireless Headphones] Perfectly designed with 30-hour battery life for long trips or marathon podcast sessions! Foldable and easy on-the-go charging via USB-C.",
+        "[Your Name Shop] Wireless Headphones Echo Air are perfect for travellers or podcast listeners with 30-hour battery life and active noise cancelling 🎧 Enjoy clear sound on long flights, road trips—or any time you need a break from your surroundings.",
+        "[Wirelessness] Echo Air wireless headphones are perfect whether you're on a trip or binge-listening podcasts! With 30-hour battery life and active noise cancelling for ultimate comfort, these foldable gems charge quickly via USB-C."
+      ]
+    }
+  },
+  "seed": {
+    "with seed 42": 1,
+    "without seed": 3,
+    "fixed": [
+      "Słuchawki bezprzewodowe Echo Air - słuchaj wolno!",
+      "Słuchawki bezprzewodowe Echo Air - słuchaj wolno!",
+      "Słuchawki bezprzewodowe Echo Air - słuchaj wolno!"
+    ],
+    "free": [
+      "Słuchawki bezprzewodowe Echo Air - nie przestawiaj mu szans 🎧",
+      "Słuchawki bezprzewodowe Echo Air - słuchaj wolno!",
+      "SłuchawkiEchoAir - bez przerwy na podróży 🎧"
+    ]
+  },
+  "num_predict": {
+    "20 tokens": {
+      "error": "invalid JSON after 2 attempts: Unterminated string starting at: line 2 column 11 (char 12)",
+      "text": ""
+    }
+  },
+  "num_ctx": {
+    "2048": 0.79,
+    "8192": 0.78
+  },
+  "stop": {
+    "without stop": "Blast Off with Echo Air!",
+    "with stop": "Blast Off with Echo Air"
+  },
+  "format": {
+    "none": {
+      "valid": 0,
+      "of": 5,
+      "last": "{\n  \"slogan\": \"Butelka filtrująca - czysta woda na trase! 🌍\"\n}"
+    },
+    "json": {
+      "valid": 0,
+      "of": 5,
+      "last": "{\n  \"slogan\": \"Butelka filtrująca - czysta woda na trase! 🌍\"\n}"
+    },
+    "schema": {
+      "valid": 5,
+      "of": 5,
+      "last": "{\n  \"text\": \"Butelka filtrująca - czysta woda na trase! 🌍\"\n}"
+    }
+  }
+}

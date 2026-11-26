@@ -1,0 +1,24 @@
+MARKETING COPY REPORT
+============================================================
+Source file:   products.csv
+Model:         qwen2.5:7b
+Created:       2026-11-26 14:10
+Products:      20
+Pieces:        80
+Passed checks: 66 (82%)
+
+Pass rate per format
+------------------------------------------------------------
+  headline       85%  of 20
+  slogan         95%  of 20
+  description    70%  of 20
+  post           80%  of 20
+
+Failed checks
+------------------------------------------------------------
+  length        10
+  keyword        3
+  hashtags       1
+  language       1
+
+Average time per piece: 2.91 s
