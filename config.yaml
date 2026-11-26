@@ -1,0 +1,39 @@
+models:
+  text: qwen2.5:7b
+  vision: gemma3:4b
+
+generation:
+  temperature: 0.8
+  top_p: 0.9
+  top_k: 40
+  num_ctx: 4096
+  num_predict: 400
+  repeat_penalty: 1.1
+  seed: 42
+
+vision:
+  temperature: 0.2
+  num_predict: 400
+  seed: 42
+
+limits:
+  headline: { min_chars: 15, max_chars: 70 }
+  slogan: { min_words: 2, max_words: 10 }
+  description: { min_words: 35, max_words: 90 }
+  post: { min_words: 30, max_words: 130, min_hashtags: 2, max_hashtags: 5 }
+
+forbidden_words:
+  - najlepszy na świecie
+  - gwarancja sukcesu
+  - cudowny
+  - 100% skuteczności
+  - bez żadnego ryzyka
+  - best in the world
+  - guaranteed success
+  - miracle
+  - 100% effective
+  - risk-free
+
+paths:
+  products: data/products.csv
+  output: out
