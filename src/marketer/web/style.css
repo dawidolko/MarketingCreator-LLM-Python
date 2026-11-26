@@ -56,7 +56,7 @@
 }
 .seen h3 { margin: 4px 0 8px; font-size: 1.2em; }
 .seen h3 small { font-weight: 500; color: var(--body-text-color-subdued); }
-.seen table, .compare-col table { border-collapse: collapse; border: none !important; }
+.seen table, .compare-col table, .seen tr, .compare-col tr { border-collapse: collapse; border: none !important; }
 .seen td { padding: 3px 14px 3px 0; border: none !important; vertical-align: top; }
 .seen td:first-child { color: var(--body-text-color-subdued); white-space: nowrap; }
 .label {

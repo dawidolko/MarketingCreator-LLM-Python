@@ -1,9 +1,9 @@
 """
 One piece of copy for one product: builds the messages, asks the text model for JSON that matches the Draft schema,
 retries once with the next seed when the answer cannot be read (the same seed would only repeat the same broken
-answer), moves hashtags the model left in the text of a post into their own
-field, and runs the quality checks. An option set to None is dropped, which is how a caller turns the fixed seed off.
-An answer that fails twice is returned with an error instead of raising, so a batch never stops on one bad line.
+answer), moves hashtags the model left at the end of a post into their own field, and runs the quality checks. An
+option set to None is dropped, which is how a caller turns the fixed seed off. An answer that fails twice is returned
+with an error instead of raising, so a batch never stops on one bad line.
 """
 
 import json
