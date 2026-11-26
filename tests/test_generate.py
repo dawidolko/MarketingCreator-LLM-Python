@@ -43,6 +43,7 @@ def test_generate_retries_once_after_invalid_json(fake_llm, product):
     assert result.text.startswith("Kubek termiczny")
     assert len(llm.calls) == 2
     assert result.error is None
+    assert llm.calls[1]["options"]["seed"] == llm.calls[0]["options"]["seed"] + 1
 
 
 def test_two_failures_give_an_error_instead_of_raising(fake_llm, product):

@@ -1,6 +1,7 @@
 """
 One piece of copy for one product: builds the messages, asks the text model for JSON that matches the Draft schema,
-retries once when the answer cannot be read, moves hashtags the model left in the text of a post into their own
+retries once with the next seed when the answer cannot be read (the same seed would only repeat the same broken
+answer), moves hashtags the model left in the text of a post into their own
 field, and runs the quality checks. An option set to None is dropped, which is how a caller turns the fixed seed off.
 An answer that fails twice is returned with an error instead of raising, so a batch never stops on one bad line.
 """
@@ -20,7 +21,15 @@ def ask(llm: LLM, chat: list[dict], with_hashtags: bool, options: dict | None) -
     schema = draft_schema(with_hashtags)
     error = None
     for attempt in range(2):
-        raw = llm.chat(chat, options=options, format=schema)
+        tried = (
+            options
+            if attempt == 0 or not options or options.get("seed") is None
+            else {
+                **options,
+                "seed": options["seed"] + attempt,
+            }
+        )
+        raw = llm.chat(chat, options=tried, format=schema)
         try:
             draft = Draft.model_validate(json.loads(raw))
             if with_hashtags:
