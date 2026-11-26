@@ -1,5 +1,5 @@
 """
-Campaign tab: one product and one format, six variants across the three voices and two temperatures, the passing
+Campaign view: one product and one format, six variants across the three voices and two temperatures, the passing
 ones first.
 """
 
@@ -8,7 +8,7 @@ import gradio as gr
 from marketer.campaign import run_campaign
 from marketer.schema import FORMATS, Product
 from marketer.service import Creator
-from marketer.web.components import cards
+from marketer.web.components import cards, view
 from marketer.web.i18n import Translator, hint, text
 
 
@@ -20,9 +20,9 @@ def build(creator: Creator, t: Translator, products: list[Product]) -> None:
         ranked = sorted(results, key=lambda result: not result.passed)
         return cards(ranked)
 
-    with t.bind(gr.Tab(text("en", "tab.campaign")), "tab.campaign"):
+    with view("campaign"):
         with gr.Row(equal_height=False):
-            with gr.Column(scale=1, min_width=320):
+            with gr.Column(scale=4, min_width=320, elem_classes=["sheet"]):
                 product = t.bind(
                     gr.Dropdown(list(by_label), value=list(by_label)[3], label=text("en", "sample")), "sample"
                 )
@@ -30,6 +30,6 @@ def build(creator: Creator, t: Translator, products: list[Product]) -> None:
                 button = t.bind(
                     gr.Button(text("en", "campaign.button"), variant="primary", size="lg"), "campaign.button", "value"
                 )
-            with gr.Column(scale=2):
+            with gr.Column(scale=7, min_width=380):
                 result = gr.HTML(hint("campaign.hint"))
         button.click(run, [product, kind], result)

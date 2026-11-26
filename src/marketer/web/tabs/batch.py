@@ -1,5 +1,5 @@
 """
-Catalogue tab: a CSV of products, the formats and the voice; tiles, the chart, the files and the table stay hidden
+Catalogue view: a CSV of products, the formats and the voice; tiles, the chart, the files and the table stay hidden
 until the run ends, so the empty page has no blank boxes.
 """
 
@@ -13,7 +13,7 @@ from marketer.products import read_products
 from marketer.report import save_outputs
 from marketer.schema import FORMATS, VOICES, Product
 from marketer.service import Creator
-from marketer.web.components import private_folder, stats_tiles
+from marketer.web.components import private_folder, stats_tiles, view
 from marketer.web.i18n import Translator, both_plain, hint, text
 
 COLUMNS = ["product", "format", "passed", "failed_checks", "text", "hashtags"]
@@ -39,9 +39,9 @@ def build(creator: Creator, t: Translator, products: list[Product]) -> None:
             gr.update(value=[str(value) for value in paths.values()], visible=True),
         )
 
-    with t.bind(gr.Tab(text("en", "tab.batch")), "tab.batch"):
+    with view("batch"):
         with gr.Row(equal_height=False):
-            with gr.Column(scale=1, min_width=320):
+            with gr.Column(scale=4, min_width=320, elem_classes=["sheet"]):
                 upload = t.bind(
                     gr.File(
                         label=text("en", "batch.file"),
@@ -61,9 +61,9 @@ def build(creator: Creator, t: Translator, products: list[Product]) -> None:
                 files = t.bind(
                     gr.File(label=text("en", "batch.files"), file_count="multiple", visible=False), "batch.files"
                 )
-            with gr.Column(scale=2):
+            with gr.Column(scale=7, min_width=380):
                 tiles = gr.HTML(hint("batch.hint"))
-                chart = gr.Image(type="filepath", show_label=False, visible=False)
+                chart = gr.Image(type="filepath", show_label=False, visible=False, elem_classes=["surface"])
         table = t.bind(
             gr.Dataframe(
                 label=text("en", "batch.table"),
@@ -71,6 +71,7 @@ def build(creator: Creator, t: Translator, products: list[Product]) -> None:
                 max_height=520,
                 column_widths=["16%", "9%", "7%", "10%", "42%", "16%"],
                 elem_id="batch-table",
+                elem_classes=["surface"],
                 visible=False,
             ),
             "batch.table",

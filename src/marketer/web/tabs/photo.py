@@ -1,5 +1,5 @@
 """
-Photo tab: a product photo (or one of the generated samples), the format, voice and language; the card of what the
+Photo view: a product photo (or one of the generated samples), the format, voice and language; the card of what the
 vision model saw comes first, then the copy written from it.
 """
 
@@ -10,7 +10,7 @@ import gradio as gr
 from marketer.config import ROOT
 from marketer.schema import FORMATS, LANGUAGES, VOICES, Product
 from marketer.service import Creator
-from marketer.web.components import copy_card, seen_card
+from marketer.web.components import copy_card, seen_card, view
 from marketer.web.i18n import Translator, both_plain, hint, text
 
 
@@ -23,9 +23,9 @@ def build(creator: Creator, t: Translator, products: list[Product]) -> None:
 
     images = sorted(str(path) for path in (ROOT / "data" / "images").glob("*.png"))
 
-    with t.bind(gr.Tab(text("en", "tab.photo")), "tab.photo"):
+    with view("photo"):
         with gr.Row(equal_height=False):
-            with gr.Column(scale=1, min_width=340):
+            with gr.Column(scale=4, min_width=320, elem_classes=["sheet"]):
                 image = t.bind(gr.Image(type="filepath", label=text("en", "photo"), height=300), "photo")
                 kind = t.bind(gr.Radio(list(FORMATS), value="description", label=text("en", "format")), "format")
                 voice = t.bind(gr.Radio(list(VOICES), value="casual", label=text("en", "voice")), "voice")
@@ -35,6 +35,6 @@ def build(creator: Creator, t: Translator, products: list[Product]) -> None:
                 )
                 if images:
                     gr.Examples(images, inputs=image, label="Examples · Przykłady", examples_per_page=6)
-            with gr.Column(scale=1, min_width=380):
+            with gr.Column(scale=7, min_width=380):
                 result = gr.HTML(hint("photo.hint"))
         button.click(run, [image, kind, voice, lang], result)

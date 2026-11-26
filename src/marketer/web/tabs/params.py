@@ -1,5 +1,5 @@
 """
-Parameters tab: the same request sent several times without a fixed seed for two values of one parameter, with the
+Parameters view: the same request sent several times without a fixed seed for two values of one parameter, with the
 style measures and the outputs side by side, under a table that explains every Ollama parameter.
 """
 
@@ -8,7 +8,7 @@ import gradio as gr
 from marketer.metrics import summary
 from marketer.schema import FORMATS, Product
 from marketer.service import Creator
-from marketer.web.components import comparison
+from marketer.web.components import comparison, view
 from marketer.web.i18n import Translator, hint, text
 
 EXPLAINED = """| Parameter | Value here | What it does |
@@ -19,7 +19,7 @@ EXPLAINED = """| Parameter | Value here | What it does |
 | `repeat_penalty` | 1.1 | Makes words that already appeared less likely, against repetitive slogans. |
 | `num_predict` | 400 | The most tokens one answer may have; too low cuts a post in the middle. |
 | `num_ctx` | 4096 | How many tokens the model sees at once: prompt, product facts and answer. |
-| `seed` | 42 | Fixes the random choices, so the same request gives the same copy; turned off in this tab. |
+| `seed` | 42 | Fixes the random choices, so the same request gives the same copy; turned off in this view. |
 | `stop` | none | Strings that end the answer early. |
 | `format` | JSON schema | Forces an answer with a `text` field (and `hashtags` for a post) that the app can read. |"""
 
@@ -46,9 +46,9 @@ def build(creator: Creator, t: Translator, products: list[Product]) -> None:
             rows.append((str(number), summary(texts), texts))
         return comparison(parameter, rows)
 
-    with t.bind(gr.Tab(text("en", "tab.params")), "tab.params"):
+    with view("params"):
         with gr.Row(equal_height=False):
-            with gr.Column(scale=1, min_width=320):
+            with gr.Column(scale=4, min_width=320, elem_classes=["sheet"]):
                 product = t.bind(
                     gr.Dropdown(list(by_label), value=list(by_label)[0], label=text("en", "sample")), "sample"
                 )
@@ -63,7 +63,7 @@ def build(creator: Creator, t: Translator, products: list[Product]) -> None:
                 button = t.bind(
                     gr.Button(text("en", "params.button"), variant="primary", size="lg"), "params.button", "value"
                 )
-            with gr.Column(scale=2):
+            with gr.Column(scale=7, min_width=380):
                 result = gr.HTML(hint("params.hint"))
-        gr.Markdown(EXPLAINED)
+        gr.Markdown(EXPLAINED, elem_classes=["surface", "explained"])
         button.click(run, [product, kind, parameter, low, high, runs], result)
