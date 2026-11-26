@@ -99,17 +99,17 @@ class Generation(BaseModel):
         }
 
 
-SENTENCE_END = re.compile(r"[.!?…](?=[^.!?…]*$)")
+HASHTAG = re.compile(r"#[^\W_]\w*[;,.!?…]*")
+SENTENCE_END = re.compile(r"[.!?…]")
 
 
 def move_hashtags(draft: Draft) -> Draft:
-    last_end = SENTENCE_END.search(draft.text)
-    tail_start = draft.text.find("#", last_end.end() if last_end else 0)
-    if tail_start < 0:
-        return draft
-    tail = draft.text[tail_start:]
-    found = re.findall(r"#[^\W_]\w*", tail)
-    return Draft(text=draft.text[:tail_start].strip(), hashtags=[*draft.hashtags, *found])
+    for start in (match.start() for match in re.finditer("#", draft.text)):
+        tail = draft.text[start:]
+        if not SENTENCE_END.search(HASHTAG.sub("", tail)):
+            found = re.findall(r"#[^\W_]\w*", tail)
+            return Draft(text=draft.text[:start].strip(), hashtags=[*draft.hashtags, *found])
+    return draft
 
 
 def draft_schema(with_hashtags: bool) -> dict:

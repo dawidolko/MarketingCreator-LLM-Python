@@ -25,6 +25,12 @@ def test_a_messy_hashtag_tail_after_the_last_sentence_is_cut_off():
     assert draft.hashtags == ["#kawa", "#dobraKawa", "#aktywnas"]
 
 
+def test_punctuation_glued_to_the_last_hashtag_does_not_keep_the_tail():
+    draft = move_hashtags(Draft(text="Pojedź do pracy z kawą 😊 #kubek #dojazd #gotowe;!"))
+    assert draft.text == "Pojedź do pracy z kawą 😊"
+    assert draft.hashtags == ["#kubek", "#dojazd", "#gotowe"]
+
+
 def test_a_hashtag_inside_a_sentence_stays_in_the_text():
     draft = move_hashtags(Draft(text="Nasze #EchoAir to hit. Kup teraz! #muzyka"))
     assert draft.text == "Nasze #EchoAir to hit. Kup teraz!"
