@@ -2,6 +2,10 @@
   <img src="docs/screenshots/banner.png" alt="Marketing Creator: the Write view with four colourful copy cards, the Catalogue view with pass-rate tiles and the Polish interface in the dark theme" width="100%"/>
 </p>
 
+<p align="center">
+  <img src="docs/assets/logo.svg" width="96" alt="Marketing Creator LLM logo">
+</p>
+
 <h1 align="center">Marketing Creator</h1>
 
 <p align="center"><b>Give it a product or a photo of one. Get headlines, slogans, descriptions and posts in Polish or English, each checked, written by a model on your own machine.</b></p>
